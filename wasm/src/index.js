@@ -42,7 +42,20 @@ export class MozcWasmEngine {
       /** @type {Record<string, unknown>} */
       const moduleArgs = {};
       if (options.wasmBinary !== undefined) {
-        moduleArgs.wasmBinary = options.wasmBinary;
+        const bytes =
+          options.wasmBinary instanceof Uint8Array
+            ? options.wasmBinary
+            : new Uint8Array(options.wasmBinary);
+        // Emscripten -O2 strips Module.wasmBinary when not explicitly exported,
+        // whereas Module.instantiateWasm is preserved and avoids relative URL resolution
+        // in bundled MV3 Service Workers.
+        const compiledModule = await WebAssembly.compile(bytes);
+        moduleArgs.instantiateWasm = (imports, successCallback) => {
+          WebAssembly.instantiate(compiledModule, imports).then((instance) => {
+            successCallback(instance, compiledModule);
+          });
+          return {};
+        };
       }
       if (options.locateFile !== undefined) {
         moduleArgs.locateFile = options.locateFile;
