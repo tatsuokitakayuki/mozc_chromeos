@@ -1,17 +1,3 @@
 {
-  "name": "mozc-wasm-chrome-ime",
-  "setup": {
-    "script": "bash scripts/setup-env.sh"
-  },
-  "env": {
-    "EMSDK_HOME": "/opt/emsdk",
-    "MOZC_BUILD_TARGET": "wasm",
-    "NODE_ENV": "development"
-  },
-  "checks": [
-    "emcc --version",
-    "bazel --version",
-    "node --version",
-    "python3 --version"
-  ]
+  "install": "EMSDK_HOME=\"$HOME/.emsdk\" bash scripts/setup-env.sh"
 }
