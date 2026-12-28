@@ -1,0 +1,14 @@
+{
+  "name": "mozc-chromeos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Japanese IME for ChromeOS using Mozc conversion core compiled to WebAssembly",
+  "scripts": {
+    "build:wasm": "bash wasm/scripts/build.sh",
+    "test:wasm": "node --test tests/wasm_smoke.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
